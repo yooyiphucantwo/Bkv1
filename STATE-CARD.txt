@@ -1,0 +1,13 @@
+=== STATE CARD ===
+Goal | Sinh nhật Vy: mobile 3D anime birthday game, story night 24–25/01/2027.
+Core rules | GitHub Pages Deploy from a branch; no Actions/npm/build/server; plain ES modules; pinned CDN; relative paths; .nojekyll; index.html + small modules + one module list; Android 11–16 Chrome landscape; target 30 FPS; Low/Medium/High; visible error box; no real face photos in public repo; images stay in IndexedDB on device; no code before BUILD; before editing any existing file, request its current contents.
+Characters/pronouns | Khánh Vy (25/01/2008; 156 cm; 45 kg), gentle, sweet, stubborn/headstrong, understanding. Phúc An / Ansel (07/04/2008; 170 cm; 55 kg). An says “Tôi”, calls Vy “Bà”; Vy says “Tui”, calls An “Ông”. Guests speak casually.
+Library versions | Three.js 0.188.0 (r188), jsDelivr ES module import map.
+Files | index.html: entry/UI; .nojekyll: Pages; css/game.css: layout/touch UI; js/main.js: bootstrap; js/core/{ErrorReporter,SettingsStore,GameClock,GameRenderer,PhysicsWorld,InteractionRegistry,InputController,PlayerController,ModuleLoader,GameLoop}.js: engine services; js/ui/UIController.js: menu/settings/HUD; js/world/TestRoom.js: test room; js/modules/moduleList.js: sole module list; data/game-config.json: runtime config; assets/audio/happy-birthday.m4a: supplied recording; other asset folders include readme.txt placeholders.
+Module interfaces/events | Game modules export install(context), may return dispose(). Context includes THREE, scene, camera, renderer, physics, interactions, input, player, ui, settings, config. InteractionRegistry.register({object,label,maxDistance,onInteract}).
+Saved-data keys | localStorage: sinhnhatvy.settings.v1. IndexedDB photo store not implemented yet.
+External references | Spotify playlist and two Facebook profile links were supplied by the user but are not embedded in public build files; integrate only when a feature needs them.
+Builds done | 1/8.
+Known bugs/limits | Static syntax/path/config checks and standalone clock/physics logic tests pass. Browser/WebGL interaction and GitHub Pages runtime have not been verified: the local headless-browser preview was blocked by the execution environment. Test room only. Volume value saved but audio not wired. Chat toggle is saved/visibility indicator only. Orientation lock is best-effort; overlay is fallback.
+Next step | Test on a real Android phone via GitHub Pages. Build 2 should add a more complete environment/world foundation without replacing existing files unless their current contents are supplied first.
+=== END ===
